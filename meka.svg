@@ -379,15 +379,22 @@ button.secondary{background:#1e293b;color:#e2e8f0}
 
   <script>
   
-    (function() {
+    window.onload = function() {
       try {
-        var sourceCode = document.getElementById('__app_source').value;
-        var blob = new Blob([sourceCode], { type: "text/html;charset=utf-8" });
-        document.getElementById('__app_frame').src = URL.createObjectURL(blob);
+        var sourceEl = document.querySelector('textarea');
+        var iframeEl = document.querySelector('iframe');
+        
+        if (sourceEl &amp;&amp; iframeEl) {
+          var sourceCode = sourceEl.value || sourceEl.textContent;
+          var blob = new Blob([sourceCode], { type: "text/html;charset=utf-8" });
+          iframeEl.src = URL.createObjectURL(blob);
+        } else {
+          console.error("Required elements not found in DOM");
+        }
       } catch(e) {
-        console.error("Error:", e);
+        console.error("SVG Script Error:", e);
       }
-    })();
+    };
   
   </script>
 </svg>
