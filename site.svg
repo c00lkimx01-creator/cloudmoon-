@@ -2,17 +2,14 @@
   
     
       
-        
-        <textarea id="__app_source" style="display:none;">&lt;![CDATA[
-
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0f19">
-<title>CloudMoon | Maka</title>
-<style>
+        <textarea id="__app_source" style="display:none;">&lt;![CDATA[&lt;!doctype html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"&gt;
+&lt;meta name="theme-color" content="#0b0f19"&gt;
+&lt;title&gt;CloudMoon | Maka&lt;/title&gt;
+&lt;style&gt;
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100%;background:#0b0f19;color:#f1f5f9;font:14px/1.5 system-ui,-apple-system,"Noto Sans JP",sans-serif}
 .wrap{max-width:560px;margin:48px auto;padding:20px}
@@ -26,23 +23,23 @@ button{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:65
 button.secondary{background:#1e293b;color:#e2e8f0}
 .status{margin-top:12px;font-size:13px;color:#cbd5e1;word-break:break-word}
 .status.err{color:#fca5a5}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="card">
-    <h1>CloudMoon (Maka API)</h1>
-    <p class="muted">埋め込み（iframe）を使わず、MakaのAPI経由で本家CloudMoonの公式UI・クライアントを直接読み込みます。</p>
-    <form id="maka-form">
-      <input id="maka-input" type="url" placeholder="https://zygote.ai.studio" aria-label="MakaサーバーURL">
-      <button type="submit">接続して起動</button>
-      <button type="button" class="secondary" id="maka-retry">再試行</button>
-    </form>
-    <div id="maka-status" class="status">Maka APIから本家CloudMoonクライアントを取得しています…</div>
-  </div>
-</div>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="wrap"&gt;
+  &lt;div class="card"&gt;
+    &lt;h1&gt;CloudMoon (Maka API)&lt;/h1&gt;
+    &lt;p class="muted"&gt;埋め込み（iframe）を使わず、MakaのAPI経由で本家CloudMoonの公式UI・クライアントを直接読み込みます。&lt;/p&gt;
+    &lt;form id="maka-form"&gt;
+      &lt;input id="maka-input" type="url" placeholder="https://zygote.ai.studio" aria-label="MakaサーバーURL"&gt;
+      &lt;button type="submit"&gt;接続して起動&lt;/button&gt;
+      &lt;button type="button" class="secondary" id="maka-retry"&gt;再試行&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;div id="maka-status" class="status"&gt;Maka APIから本家CloudMoonクライアントを取得しています…&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<script>
+&lt;script&gt;
 (function() {
   const DEFAULT_MAKA_ORIGIN = "https://zygote.ai.studio";
   const STORAGE_KEY = "maka_htmlcafe_origin";
@@ -52,7 +49,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
     if (!v) return "";
     try {
       const u = new URL(/^https?:\/\//i.test(v) ? v : ("https://" + v));
-      if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+      if (u.protocol !== "http:" &amp;&amp; u.protocol !== "https:") return "";
       return u.origin;
     } catch (_) {
       return "";
@@ -70,7 +67,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
     } catch (_) {}
     try {
       const self = window.location.origin || "";
-      if (/^https?:\/\//i.test(self) && !/(^|\.)html\.cafe$/i.test(new URL(self).hostname)) {
+      if (/^https?:\/\//i.test(self) &amp;&amp; !/(^|\.)html\.cafe$/i.test(new URL(self).hostname)) {
         return self;
       }
     } catch (_) {}
@@ -82,7 +79,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
     const normSrc = normalizeOrigin.toString();
     const resolveSrc = resolveInitialOrigin.toString();
     const bootSrc = buildBootstrap.toString();
-    return `<script>
+    return `&lt;script&gt;
 (function(){
   const DEFAULT_MAKA_ORIGIN = ${JSON.stringify(DEFAULT_MAKA_ORIGIN)};
   const STORAGE_KEY = ${JSON.stringify(STORAGE_KEY)};
@@ -97,17 +94,17 @@ button.secondary{background:#1e293b;color:#e2e8f0}
       const ov = document.getElementById("__maka_nav_overlay");
       if (ov) ov.remove();
       console.error("[Maka] __CM_LOAD_PAGE failed:", target, err);
-      try { alert("ページの読み込みに失敗しました (" + target + "): " + (err && err.message ? err.message : err)); } catch(_) {}
+      try { alert("ページの読み込みに失敗しました (" + target + "): " + (err &amp;&amp; err.message ? err.message : err)); } catch(_) {}
     });
   };
   document.addEventListener("click", function(e) {
-    const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    const a = e.target &amp;&amp; e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     const href = a.getAttribute("href") || "";
     if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
     try {
       const u = new URL(href, window.__CM_MAKA_ORIGIN);
-      if (u.origin === window.__CM_MAKA_ORIGIN && (u.pathname.startsWith("/ja") || u.pathname.startsWith("/run-site") || u.pathname.startsWith("/cloudmoon"))) {
+      if (u.origin === window.__CM_MAKA_ORIGIN &amp;&amp; (u.pathname.startsWith("/ja") || u.pathname.startsWith("/run-site") || u.pathname.startsWith("/cloudmoon"))) {
         e.preventDefault();
         window.__CM_LOAD_PAGE(u.pathname + u.search);
       }
@@ -146,17 +143,17 @@ button.secondary{background:#1e293b;color:#e2e8f0}
     if (!badge || !data) return;
     const stats = data.stats || data;
     const total = typeof stats.current_ccu === "number" ? stats.current_ccu : (typeof data.active_sessions === "number" ? data.active_sessions : null);
-    const cm = stats.service_ccu && typeof stats.service_ccu.CloudMoon === "number" ? stats.service_ccu.CloudMoon : null;
+    const cm = stats.service_ccu &amp;&amp; typeof stats.service_ccu.CloudMoon === "number" ? stats.service_ccu.CloudMoon : null;
     if (total === null) return;
     badge.textContent = cm !== null ? ("同接 " + total + " (CM " + cm + ")") : ("同接 " + total);
-    const hc = stats.peer_ccu && typeof stats.peer_ccu[window.location.origin] === "number" ? stats.peer_ccu[window.location.origin] : null;
+    const hc = stats.peer_ccu &amp;&amp; typeof stats.peer_ccu[window.location.origin] === "number" ? stats.peer_ccu[window.location.origin] : null;
     badge.title = hc !== null ? ("全体同接: " + total + " / CloudMoon: " + (cm ?? "-") + " / HTML.cafe: " + hc) : ("全体同接: " + total);
   }
   function sendFallbackHb(st, src, keepalive) {
     try {
       if (!window.__CM_MAKA_ORIGIN) return;
       const now = Date.now();
-      if (st !== "leaving" && window.__CM_HB_LAST_AT && (now - window.__CM_HB_LAST_AT) < 10000) return;
+      if (st !== "leaving" &amp;&amp; window.__CM_HB_LAST_AT &amp;&amp; (now - window.__CM_HB_LAST_AT) &lt; 10000) return;
       const payload = JSON.stringify({
         session: getMakaSid(),
         tab: getMakaTabId(),
@@ -174,7 +171,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
         headers: { "Content-Type": "application/json" },
         body: payload,
         keepalive: !!keepalive
-      }).then(function(r){ return r && r.ok ? r.json() : null; }).then(function(d){
+      }).then(function(r){ return r &amp;&amp; r.ok ? r.json() : null; }).then(function(d){
         if (!d) return;
         if (d.session) {
           try {
@@ -189,7 +186,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
     } catch(_) {}
   }
   window.addEventListener("maka:activity", function(e){
-    if (e && e.detail) renderCcuBadge(e.detail);
+    if (e &amp;&amp; e.detail) renderCcuBadge(e.detail);
   });
   function mountMakaBar() {
     if (document.getElementById("__maka_floating_ctrl") || !document.body) return;
@@ -232,12 +229,12 @@ button.secondary{background:#1e293b;color:#e2e8f0}
   setTimeout(function(){ sendFallbackHb("active", "visit", false); }, 1500);
   setInterval(function(){ sendFallbackHb(document.visibilityState === "visible" ? "active" : "idle", "heartbeat", false); }, 8000);
   window.addEventListener("pagehide", function(){
-    if (!window.__CM_HB_LAST_AT || (Date.now() - window.__CM_HB_LAST_AT) > 1000) {
+    if (!window.__CM_HB_LAST_AT || (Date.now() - window.__CM_HB_LAST_AT) &gt; 1000) {
       sendFallbackHb("leaving", "visibility", true);
     }
   });
 })();
-<\/script>`;
+&lt;\/script&gt;`;
   }
 
   async function cmLoadOfficialPage(pathOrUrl, originOverride) {
@@ -255,7 +252,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
       if (!relPath.startsWith("/")) relPath = "/" + relPath;
     }
 
-    if (window.__CM_LOADING_TARGET === relPath && window.__CM_LOADING_PROMISE) {
+    if (window.__CM_LOADING_TARGET === relPath &amp;&amp; window.__CM_LOADING_PROMISE) {
       return window.__CM_LOADING_PROMISE;
     }
     if (window.__CM_LOADING_ABORT) {
@@ -282,7 +279,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
         : "ページを読み込んでいます…";
     }
 
-    const loadTask = (async () => {
+    const loadTask = (async () =&gt; {
       try {
         const res = await fetch(makaOrigin + relPath, {
           method: "GET",
@@ -304,9 +301,9 @@ button.secondary{background:#1e293b;color:#e2e8f0}
           .replace(/import\(\s*(["'])\/(?!\/)/g, "import($1" + makaOrigin + "/")
           .replace(/import\(\s*(["'])\.\//g, "import($1" + baseHref);
 
-        const injectHead = `<base href="${baseHref}">` + buildBootstrap(makaOrigin, routePath);
-        if (/<head[^>]*>/i.test(html)) {
-          html = html.replace(/<head[^>]*>/i, m => m + injectHead);
+        const injectHead = `&lt;base href="${baseHref}"&gt;` + buildBootstrap(makaOrigin, routePath);
+        if (/&lt;head[^&gt;]*&gt;/i.test(html)) {
+          html = html.replace(/&lt;head[^&gt;]*&gt;/i, m =&gt; m + injectHead);
         } else {
           html = injectHead + html;
         }
@@ -324,7 +321,7 @@ button.secondary{background:#1e293b;color:#e2e8f0}
           window.__CM_LOADING_PROMISE = null;
           window.__CM_LOADING_ABORT = null;
         }
-        if (err && err.name === "AbortError") return;
+        if (err &amp;&amp; err.name === "AbortError") return;
         throw err;
       }
     })();
@@ -346,12 +343,12 @@ button.secondary{background:#1e293b;color:#e2e8f0}
     } catch (err) {
       if (statusEl) {
         statusEl.className = "status err";
-        statusEl.textContent = "取得に失敗しました (" + currentOrigin + "): " + (err && err.message ? err.message : err) + "。別のMakaサーバーURLを入力して再接続してください。";
+        statusEl.textContent = "取得に失敗しました (" + currentOrigin + "): " + (err &amp;&amp; err.message ? err.message : err) + "。別のMakaサーバーURLを入力して再接続してください。";
       }
     }
   }
 
-  document.getElementById("maka-form").addEventListener("submit", event => {
+  document.getElementById("maka-form").addEventListener("submit", event =&gt; {
     event.preventDefault();
     const next = normalizeOrigin(input.value);
     if (!next) {
@@ -363,36 +360,29 @@ button.secondary{background:#1e293b;color:#e2e8f0}
     startLoad(next);
   });
 
-  document.getElementById("maka-retry").addEventListener("click", () => startLoad(currentOrigin));
+  document.getElementById("maka-retry").addEventListener("click", () =&gt; startLoad(currentOrigin));
 
   startLoad(currentOrigin);
 })();
-</script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"94c79d4d951745d085049dd7f2bbd8f8","r":1,"spa":2}' crossorigin="anonymous"></script>
-</body>
-</html>
+&lt;/script&gt;
+&lt;script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"94c79d4d951745d085049dd7f2bbd8f8","r":1,"spa":2}' crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 
-<script defer data-domain="html.cafe" src="https://milkymouse.com/js/script.js"></script>
-
-
-        ]]&gt;</textarea>
+&lt;script defer data-domain="html.cafe" src="https://milkymouse.com/js/script.js"&gt;&lt;/script&gt;]]&gt;</textarea>
         
-        
+        <script>&lt;![CDATA[
+          (function() {
+            try {
+              var sourceCode = document.getElementById('__app_source').value;
+              var blob = new Blob([sourceCode], { type: "text/html;charset=utf-8" });
+              document.getElementById('__app_frame').src = URL.createObjectURL(blob);
+            } catch(e) {
+              console.error("Error:", e);
+            }
+          })();
+        ]]&gt;</script>
       
     
   
-
-  <script>
-  
-    (function() {
-      try {
-        var sourceCode = document.getElementById('__app_source').value;
-        var blob = new Blob([sourceCode], { type: "text/html;charset=utf-8" });
-        document.getElementById('__app_frame').src = URL.createObjectURL(blob);
-      } catch(e) {
-        console.error("Error:", e);
-      }
-    })();
-  
-  </script>
 </svg>
